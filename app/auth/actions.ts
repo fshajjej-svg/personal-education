@@ -52,7 +52,7 @@ export async function registerInstructor(formData: FormData) {
   if (parsed.data.code !== required) redirect(`/signup?error=${encodeURIComponent("Invalid instructor registration code.")}`);
 
   const admin = createAdminClient();
-  const { error } = await admin.auth.admin.createUser({
+  const { data: created, error } = await admin.auth.admin.createUser({
     email: parsed.data.email,
     password: parsed.data.password,
     email_confirm: true,
@@ -60,6 +60,11 @@ export async function registerInstructor(formData: FormData) {
     app_metadata: { role: "instructor" },
   });
   if (error) redirect(`/signup?error=${encodeURIComponent(error.message)}`);
+
+  // Supabase Auth inserts the user before it applies app_metadata, so the profile
+  // trigger sees no role and defaults to "student". Set the profile role explicitly.
+  const { error: roleError } = await admin.from("profiles").update({ role: "instructor" }).eq("id", created.user.id);
+  if (roleError) redirect(`/signup?error=${encodeURIComponent("Account created, but setting the instructor role failed. Contact an administrator.")}`);
 
   const supabase = await createClient();
   await supabase.auth.signInWithPassword({ email: parsed.data.email, password: parsed.data.password });

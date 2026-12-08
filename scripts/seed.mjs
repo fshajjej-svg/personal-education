@@ -40,6 +40,13 @@ const rand = () => ((seed = (seed * 1664525 + 1013904223) % 4294967296) / 429496
 const roundTo = (v, step) => Math.round(v / step) * step;
 
 async function ensureUser(u, role) {
+  const id = await upsertAuthUser(u, role);
+  // The profile trigger can run before Auth applies app_metadata; keep the role in sync.
+  must(await db.from("profiles").update({ role }).eq("id", id), `role for ${u.email}`);
+  return id;
+}
+
+async function upsertAuthUser(u, role) {
   const { data: existing } = await db.from("profiles").select("id").eq("email", u.email).maybeSingle();
   if (existing) {
     await db.auth.admin.updateUserById(existing.id, { password, app_metadata: { role } });
