@@ -132,7 +132,7 @@ npm run dev        # http://localhost:3000
 5. Add the production and preview `/auth/callback` URLs to Supabase (step 3 above).
 6. Run through the [acceptance test](#manual-acceptance-test) on the deployed URL.
 
-The GitHub Actions workflow in [`.github/workflows/ci.yml`](.github/workflows/ci.yml) type-checks, runs unit tests and builds every push and pull request.
+A GitHub Actions workflow that type-checks, runs unit tests and builds every push and pull request is provided in [`docs/github-ci-workflow.yml`](docs/github-ci-workflow.yml). To enable it, create `.github/workflows/ci.yml` on GitHub (**Add file → Create new file**) and paste that file's contents. (Pushing workflow files from the command line requires a token with the `workflow` scope.)
 
 ## Testing
 
