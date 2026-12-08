@@ -1,0 +1,33 @@
+# dependencies
+node_modules/
+.pnp*
+
+# next.js / build
+.next/
+out/
+build/
+*.tsbuildinfo
+
+# env & secrets — never commit real credentials
+.env
+.env.*
+!.env.example
+*.pem
+supabase/.temp/
+supabase/.branches/
+
+# student data exports / imports
+*.xlsx
+*.xls
+data/
+!tests/fixtures/*.csv
+
+# logs & misc
+npm-debug.log*
+yarn-debug.log*
+.DS_Store
+.vercel
+coverage/
+
+# local tooling
+.claude/
