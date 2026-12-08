@@ -98,7 +98,7 @@ cp .env.example .env.local        # then fill in the values
 
 ### 1. Configure Supabase
 1. Create a project at supabase.com → **Project Settings → API**: copy the Project URL, `anon` key and `service_role` key into `.env.local`.
-2. **SQL Editor** → paste and run [`supabase/migrations/0001_schema.sql`](supabase/migrations/0001_schema.sql)
+2. **SQL Editor** → paste and run [`supabase/migrations/0001_schema.sql`](supabase/migrations/0001_schema.sql), then [`supabase/migrations/0002_grants.sql`](supabase/migrations/0002_grants.sql) (table privileges — newer Supabase projects don't grant them automatically)
    (or with the Supabase CLI: `supabase link` then `supabase db push`).
 3. **Authentication → URL Configuration**
    - Site URL: `http://localhost:3000` (and later your Vercel URL)
@@ -120,6 +120,7 @@ This creates `instructor@example.edu`, ten students `student01@example.edu … s
 ```bash
 npm run dev        # http://localhost:3000
 ```
+On Windows, if PowerShell says *running scripts is disabled on this system*, use `npm.cmd run dev` (and `npm.cmd`/`npx.cmd` generally).
 
 ## Deploying to Vercel
 
